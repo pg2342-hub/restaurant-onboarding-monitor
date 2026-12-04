@@ -8,6 +8,7 @@ Writes eval/results/eval_results.json.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 from onboarding import checks, monitor, sample
@@ -112,8 +113,8 @@ def mapping_eval(recording: dict | None = None) -> dict:
         "claude_replies": len(sent),
         "claude_right": sum(s["right"] for s in suggestions),
         "suggestions": suggestions,
-        "cost_usd": round(sum(s["cost_usd"] or 0 for s in suggestions), 4),
-        "mean_latency_s": round(sum(s["latency_s"] or 0 for s in suggestions) / len(suggestions), 2) if suggestions else None,
+        "cost_usd": round(math.fsum(s["cost_usd"] or 0 for s in suggestions), 4),
+        "mean_latency_s": round(math.fsum(s["latency_s"] or 0 for s in suggestions) / len(suggestions), 2) if suggestions else None,
         "gate": "no wrong line reaches the catalog, and every line the rules could not read gets a Claude reply",
         "gate_result": "GO" if gate_go else ("PENDING" if not sent else "NO-GO"),
     }
